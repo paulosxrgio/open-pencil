@@ -68,6 +68,11 @@ maximum_connections_per_room = 100
 # Vercel does not forward WebSockets, so editors reach the relay on the Worker itself.
 relay_url = "wss://${WORKER_HOST}/api/collaboration/relay"
 
+# Each file cleanup deletes is one request to R2, and Workers Free allows 50 external requests per
+# run of the 5-minute Cron Trigger, so a run handles at most 20.
+[workers.cleanup]
+batch_size = 20
+
 [documents]
 retention_days = 30
 purge_grace_days = 7

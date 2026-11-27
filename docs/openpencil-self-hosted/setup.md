@@ -9,7 +9,7 @@ https://github.com/paulosxrgio/open-pencil/settings/secrets/actions
 
 ## 0. Decisões tomadas
 
-- Cloudflare **Workers Paid** (US$ 5/mês): autorizado. O gratuito limita 10 ms de CPU por requisição.
+- Cloudflare **Workers Free** primeiro (custo zero). O Workers Paid (US$ 5/mês) só se o teste em produção mostrar erros de CPU (1102); ver README, Custos.
 - Vercel: plano atual mantido; nenhum upgrade sem nova autorização.
 - Neon Free e Cloudflare R2 (gratuito até 10 GB).
 - Login **somente pelo GitHub** (OAuth de um GitHub App), sem cadastro público.

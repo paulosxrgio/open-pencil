@@ -79,14 +79,30 @@ Claude Code ──stdio──► openpencil-cloud-mcp (roda na máquina/sessão 
 
 ## Custos recorrentes
 
-| Serviço | Plano | Custo | Observação |
-| --- | --- | --- | --- |
-| Cloudflare Workers | **Paid** (recomendado) | US$ 5/mês | O gratuito limita 10 ms de CPU por requisição; o login e a compactação de salas passam disso. |
-| Durable Objects, Hyperdrive | incluídos | US$ 0 | Uso de um estúdio cabe nas cotas. |
-| Cloudflare R2 | gratuito | US$ 0 até 10 GB | Exige ativar o R2 (cartão cadastrado). |
-| Neon | Free | US$ 0 | 0,5 GB; histórico de restauração curto, por isso o backup diário próprio. |
-| Vercel | Hobby | US$ 0 | Os termos do Hobby proíbem uso comercial; para uso da empresa, Pro (US$ 20/mês) ou domínio próprio na Cloudflare sem Vercel. |
-| GitHub Actions | gratuito | US$ 0 | Implantação, backup diário, checagem horária. |
+Meta: custo mensal zero. Todos os recursos que o Cloud usa existem no plano gratuito da Cloudflare: Workers, Durable Objects com SQLite (o único tipo disponível no gratuito, e o que o Cloud usa), Hyperdrive (100 mil consultas/dia), R2 (10 GB), Cron Triggers e assets estáticos (ilimitados). Nenhum recurso exige pagamento por si só.
+
+O único risco técnico é o limite de **10 ms de CPU por requisição** do Workers Free (no pago, 30 s). Ele vale também para cada mensagem dos Durable Objects e para o cron. A Cloudflare tolera estouros ocasionais, mas um estouro constante vira o erro 1102. Medição local, com o servidor oficial em Bun, mediana de 10 chamadas:
+
+| Operação | CPU |
+| --- | --- |
+| página do editor, listar documentos, versões | 1 a 9 ms |
+| abrir documento, ticket de colaboração | cerca de 12 a 13 ms |
+| iniciar upload, confirmar revisão, restaurar | cerca de 17 a 22 ms |
+
+O runtime da Cloudflare (V8) difere do Bun, então só um teste em produção decide. Plano:
+
+1. Implantar no **Workers Free** e rodar o teste completo do MCP e do navegador.
+2. Em *Workers & Pages → veyra → Metrics → Errors*, conferir *Exceeded CPU Time Limits*.
+3. Se houver erros recorrentes ao salvar, as opções são:
+   - **Workers Paid**, US$ 5/mês;
+   - **custo zero alternativo**: rodar a imagem oficial `ghcr.io/open-pencil/cloud` (servidor Node, sem limite de CPU por requisição) numa VM *Always Free* (por exemplo, Oracle Cloud), mantendo Neon, R2 e Vercel. Exige cadastro com cartão para verificação, sem cobrança, e manutenção da VM.
+
+| Serviço | Plano | Custo |
+| --- | --- | --- |
+| Cloudflare Workers, Durable Objects, Hyperdrive, R2 | Free | US$ 0 (R2 até 10 GB) |
+| Neon | Free | US$ 0 (0,5 GB) |
+| Vercel | plano atual (Hobby, sem cobranças na conta) | US$ 0; o Hobby não permite uso comercial |
+| GitHub Actions | gratuito | US$ 0 |
 
 ## Limitações conhecidas
 
