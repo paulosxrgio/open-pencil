@@ -1,0 +1,30 @@
+name: Check self-hosted Cloud
+
+# Every hour, asks this fork's private OpenPencil Cloud for its health, readiness, discovery, and
+# pages through its public address. GitHub emails the repository's
+# owner when a run fails.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    if: github.repository_owner != 'open-pencil' && vars.SELF_PUBLIC_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup/workspace
+
+      # Pages are asked for as a browser does, the API as a client does (tools/ci/cloud-deploy/src/health.ts).
+      - name: Ask the server
+        env:
+          CLOUD_URL: ${{ vars.SELF_PUBLIC_URL }}
+        run: bun tools/ci/cloud-deploy/src/health.ts "$CLOUD_URL"

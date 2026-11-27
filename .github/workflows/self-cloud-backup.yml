@@ -1,0 +1,43 @@
+name: Back up self-hosted Cloud
+
+# Daily backup of this fork's private OpenPencil Cloud: a database dump and a copy of every bucket
+# object, into the backup bucket, keeping dumps for SELF_BACKUP_RETENTION_DAYS (30 by default).
+# GitHub emails the repository's owner when a run fails. Restore: docs/openpencil-self-hosted/operations.md.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: self-cloud-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.repository_owner != 'open-pencil' && vars.SELF_PUBLIC_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: packages/cloud/deploy/self
+
+      # Neon runs PostgreSQL 17, whose dumps need pg_dump 17.
+      - name: Install pg_dump 17
+        run: packages/cloud/deploy/self/install-pg-dump.sh
+
+      - name: Back up
+        env:
+          DATABASE_URL: ${{ secrets.SELF_DATABASE_URL }}
+          S3_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          SOURCE_BUCKET: ${{ vars.SELF_R2_BUCKET || 'openpencil' }}
+          BACKUP_BUCKET: ${{ vars.SELF_BACKUP_BUCKET || 'openpencil-backups' }}
+          RETENTION_DAYS: ${{ vars.SELF_BACKUP_RETENTION_DAYS || '30' }}
+          PG_DUMP: /usr/lib/postgresql/17/bin/pg_dump
+        run: packages/cloud/deploy/self/backup.sh

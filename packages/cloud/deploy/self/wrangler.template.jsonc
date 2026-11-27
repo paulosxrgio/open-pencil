@@ -1,0 +1,27 @@
+// A private, self-hosted OpenPencil Cloud on Cloudflare Workers: a filled-in copy of
+// deploy/cloudflare. render.ts writes wrangler.jsonc from this template; the Deploy self-hosted
+// Cloud workflow (.github/workflows/self-cloud-deploy.yml) runs it and deploys.
+{
+  "name": "${WORKER_NAME}",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "rules": [{ "type": "Text", "globs": ["**/*.toml"], "fallthrough": false }],
+  "observability": { "enabled": true },
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  // No custom domain yet: the Worker answers on workers.dev, and people reach it through Vercel.
+  "workers_dev": true,
+  "preview_urls": false,
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "${HYPERDRIVE_ID}" }],
+  "durable_objects": {
+    "bindings": [{ "name": "RELAY", "class_name": "CollaborationRelayObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CollaborationRelayObject"] }],
+  ${EMAIL_BINDING}
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "secrets": { "required": [${REQUIRED_SECRETS}] }
+}

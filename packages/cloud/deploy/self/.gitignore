@@ -1,0 +1,5 @@
+# Written by render.ts from the templates and the deployment's settings.
+/wrangler.jsonc
+/openpencil-cloud.toml
+/r2-cors.json
+/.wrangler/

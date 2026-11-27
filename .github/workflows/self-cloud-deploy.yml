@@ -1,0 +1,113 @@
+name: Deploy self-hosted Cloud
+
+# Deploys this fork's private OpenPencil Cloud (packages/cloud/deploy/self) to Cloudflare Workers:
+# migrates the Neon database, builds the editor and the Worker, and deploys them with the Worker's
+# secrets. Settings are this repository's Actions variables (SELF_*) and secrets; the runbook is
+# docs/openpencil-self-hosted/operations.md. Run it by hand; nothing deploys on push.
+on:
+  workflow_dispatch:
+    inputs:
+      maintenance:
+        description: Off the air (every request 503, no cleanup), for a database restore
+        type: boolean
+        default: false
+
+run-name: Deploy self-hosted Cloud from ${{ github.ref_name }}${{ inputs.maintenance && ' in maintenance' || '' }}
+
+concurrency:
+  group: self-cloud
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.repository_owner != 'open-pencil'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DEPLOYMENT: packages/cloud/deploy/self
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup/workspace
+        with:
+          packages: 'true'
+
+      # The workers.dev address the relay answers on, from the account's subdomain.
+      - name: Find the account's workers.dev subdomain
+        id: subdomain
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bun packages/cloud/deploy/self/workers-subdomain.ts >> "$GITHUB_OUTPUT"
+
+      - name: Write the deployment's configuration
+        env:
+          WORKERS_SUBDOMAIN: ${{ steps.subdomain.outputs.subdomain }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WORKER_NAME: ${{ vars.SELF_WORKER_NAME }}
+          HYPERDRIVE_ID: ${{ vars.SELF_HYPERDRIVE_ID }}
+          PUBLIC_URL: ${{ vars.SELF_PUBLIC_URL }}
+          R2_BUCKET: ${{ vars.SELF_R2_BUCKET }}
+          ENROLLMENT_MODE: ${{ vars.SELF_ENROLLMENT_MODE }}
+          EMAIL_FROM: ${{ vars.SELF_EMAIL_FROM }}
+          GITHUB_OAUTH_CLIENT_ID: ${{ vars.SELF_GITHUB_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ vars.SELF_GOOGLE_OAUTH_CLIENT_ID }}
+        run: bun "$DEPLOYMENT/render.ts"
+
+      - name: Let the editor reach the bucket (CORS)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BUCKET: ${{ vars.SELF_R2_BUCKET || 'openpencil' }}
+        run: bunx wrangler r2 bucket cors set "$BUCKET" --file "$DEPLOYMENT/r2-cors.json" --force
+
+      # The editor as this server serves it; it is no official build, so it pings nothing.
+      - name: Build the Cloud site
+        run: bun run build:cloud
+
+      # Migrations run before the new code, over Neon's direct connection rather than Hyperdrive.
+      - name: Migrate the database
+        if: ${{ !inputs.maintenance }}
+        env:
+          OPENPENCIL_CLOUD_CONFIG: ${{ github.workspace }}/${{ env.DEPLOYMENT }}/openpencil-cloud.toml
+          DATABASE_URL: ${{ secrets.SELF_DATABASE_URL }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          # Actions refuses secret names starting with GITHUB_, so the stored secret is named apart.
+          GITHUB_CLIENT_SECRET: ${{ secrets.OAUTH_GITHUB_CLIENT_SECRET }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: bun --filter @open-pencil/cloud migrate
+
+      - name: Collect the Worker's secrets
+        env:
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          GITHUB_CLIENT_SECRET: ${{ secrets.OAUTH_GITHUB_CLIENT_SECRET }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: >-
+          bun tools/ci/cloud-deploy/src/secrets.ts "$RUNNER_TEMP/cloud-secrets.json"
+          BETTER_AUTH_SECRET S3_ACCESS_KEY_ID S3_SECRET_ACCESS_KEY GITHUB_CLIENT_SECRET? GOOGLE_CLIENT_SECRET?
+
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: ${{ env.DEPLOYMENT }}
+          packageManager: bun
+          command: >-
+            deploy --config wrangler.jsonc --assets ${{ github.workspace }}/dist-cloud
+            --secrets-file ${{ runner.temp }}/cloud-secrets.json --tag ${{ github.sha }}
+            ${{ inputs.maintenance && '--var OPENPENCIL_CLOUD_MAINTENANCE:on' || '' }}
+
+      - name: Check the deployment
+        if: ${{ !inputs.maintenance && vars.SELF_PUBLIC_URL != '' }}
+        env:
+          CLOUD_URL: ${{ vars.SELF_PUBLIC_URL }}
+        run: bun tools/ci/cloud-deploy/src/health.ts "$CLOUD_URL"

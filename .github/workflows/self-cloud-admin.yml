@@ -1,0 +1,40 @@
+name: Administer self-hosted Cloud
+
+# Cloud's own operator command (`bun --filter @open-pencil/cloud admin`) against this fork's private
+# Cloud, for when no administrator can sign in yet: `approve` lets a waiting account in, `grant`
+# makes a signed-in account a deployment administrator. Needs only the database connection.
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: What to do
+        type: choice
+        options: [approve, grant]
+      email:
+        description: The account's email address
+        type: string
+        required: true
+
+run-name: Cloud admin ${{ inputs.operation }}
+
+permissions:
+  contents: read
+
+jobs:
+  admin:
+    if: github.repository_owner != 'open-pencil'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup/workspace
+
+      - name: Run the operator command
+        env:
+          DATABASE_URL: ${{ secrets.SELF_DATABASE_URL }}
+          OPERATION: ${{ inputs.operation }}
+          EMAIL: ${{ inputs.email }}
+        run: bun --filter @open-pencil/cloud admin "$OPERATION" "$EMAIL"

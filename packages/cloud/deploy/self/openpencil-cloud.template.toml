@@ -1,0 +1,91 @@
+# A private OpenPencil Cloud for one studio. render.ts fills the ${…} values from the deployment's
+# settings. Secrets come from the Worker's secrets: BETTER_AUTH_SECRET, S3_ACCESS_KEY_ID, and
+# S3_SECRET_ACCESS_KEY, plus GITHUB_CLIENT_SECRET or GOOGLE_CLIENT_SECRET for the sign-in provider in
+# use; DATABASE_URL is Hyperdrive's.
+schema_version = 2
+
+[deployment]
+mode = "self-hosted"
+# Where people open the editor: the Vercel address, which forwards every request to this Worker.
+public_url = "${PUBLIC_URL}"
+indexing = "deny"
+# Members only: the welcome page offers only signing in, and every editor page asks for it.
+local_editor = false
+${EDITOR_MINIMUM}
+
+[database]
+
+[authentication.enrollment]
+# "approval" while the administrator account is set up, then "closed": nobody can make an account.
+mode = "${ENROLLMENT_MODE}"
+notification_emails = []
+
+[authentication.email_password]
+enabled = ${EMAIL_PASSWORD}
+sign_up = ${SIGN_UP}
+minimum_password_length = 12
+maximum_password_length = 128
+verification_link_lifetime_minutes = 60
+password_reset_link_lifetime_minutes = 60
+compromised_password_check = true
+
+[authentication.mfa]
+required_for_admins = true
+totp = true
+recovery_codes = true
+trusted_device_lifetime_days = 14
+
+[authentication.passkeys]
+enabled = true
+rp_name = "OpenPencil"
+
+${PROVIDERS}
+# Cloudflare sets cf-connecting-ip on every request and overwrites what a client sends.
+[authentication.trusted_proxies]
+headers = ["cf-connecting-ip"]
+addresses = []
+
+# An R2 bucket reached through its S3 endpoint; browsers upload to it directly, so its CORS rules
+# allow GET, PUT, and HEAD from public_url. S3_* are an R2 API token's keys for this bucket alone.
+[object_storage]
+endpoint = "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com"
+region = "auto"
+bucket = "${R2_BUCKET}"
+force_path_style = false
+checksum_verification = "metadata"
+# R2 keeps no versions: what cleanup deletes stays under this prefix until a lifecycle rule
+# removes it, so a database restore can find its files again.
+deleted_prefix = "deleted/"
+
+[collaboration]
+maximum_message_bytes = 1048576
+maximum_connections_per_room = 100
+# Vercel does not forward WebSockets, so editors reach the relay on the Worker itself.
+relay_url = "wss://${WORKER_HOST}/api/collaboration/relay"
+
+[documents]
+retention_days = 30
+purge_grace_days = 7
+
+${EMAIL_TABLE}
+
+[entitlements]
+source = "static"
+
+[entitlements.documents]
+maximum_file_bytes = 1073741824
+revision_history = true
+
+[entitlements.storage]
+maximum_bytes = 10737418240
+
+# Links never open a document without signing in to this server.
+[entitlements.sharing]
+links = true
+guest_view = false
+guest_edit = false
+guest_presence = false
+
+[entitlements.collaboration]
+enabled = true
+maximum_participants = 20
