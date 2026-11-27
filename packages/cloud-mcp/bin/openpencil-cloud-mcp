@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Starts the OpenPencil Cloud MCP server over stdio from this checkout. Needs Bun and a checkout
+# that ran `bun install` and `bun run build:packages`.
+exec bun "$(dirname "$(readlink -f "$0")")/../src/stdio.ts" "$@"

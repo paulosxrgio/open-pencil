@@ -25,6 +25,7 @@
     "packages/vue",
     "packages/cli",
     "packages/mcp",
+    "packages/cloud-mcp",
     "packages/harness",
     "packages/feedback",
     "packages/cloud",

@@ -1,0 +1,38 @@
+{
+  "name": "@open-pencil/cloud-mcp",
+  "version": "0.17.0",
+  "private": true,
+  "description": "MCP server that edits OpenPencil Cloud documents headlessly, with no editor open",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "openpencil-cloud-mcp": "./bin/openpencil-cloud-mcp"
+  },
+  "imports": {
+    "#cloud-mcp/*": {
+      "types": "./src/*.ts",
+      "bun": "./src/*.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {
+    "start": "bun src/stdio.ts",
+    "test": "bun test tests"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "@open-pencil/cloud": "workspace:*",
+    "@open-pencil/collab": "workspace:*",
+    "@open-pencil/core": "workspace:*",
+    "@open-pencil/scene-graph": "workspace:*",
+    "@open-pencil/std": "workspace:*",
+    "es-toolkit": "^1.52.0",
+    "js-base64": "^3.9.3",
+    "valibot": "^1.5.0",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.32"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.9"
+  }
+}
