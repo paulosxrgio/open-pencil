@@ -50,6 +50,7 @@ jobs:
           WORKERS_SUBDOMAIN: ${{ steps.subdomain.outputs.subdomain }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WORKER_NAME: ${{ vars.SELF_WORKER_NAME }}
+          PRODUCT_NAME: ${{ vars.SELF_PRODUCT_NAME }}
           HYPERDRIVE_ID: ${{ vars.SELF_HYPERDRIVE_ID }}
           PUBLIC_URL: ${{ vars.SELF_PUBLIC_URL }}
           R2_BUCKET: ${{ vars.SELF_R2_BUCKET }}
@@ -66,8 +67,11 @@ jobs:
           BUCKET: ${{ vars.SELF_R2_BUCKET || 'openpencil' }}
         run: bunx wrangler r2 bucket cors set "$BUCKET" --file "$DEPLOYMENT/r2-cors.json" --force
 
-      # The editor as this server serves it; it is no official build, so it pings nothing.
+      # The editor as this server serves it, under the deployment's product name; it is no
+      # official build, so it pings nothing.
       - name: Build the Cloud site
+        env:
+          VITE_OPENPENCIL_PRODUCT_NAME: ${{ vars.SELF_PRODUCT_NAME }}
         run: bun run build:cloud
 
       # Migrations run before the new code, over Neon's direct connection rather than Hyperdrive.

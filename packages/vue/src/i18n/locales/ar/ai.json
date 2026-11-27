@@ -255,7 +255,7 @@
   "chatPiModel": "لا يوجد نموذج يستخدمه Pi. شغّل pi في الطرفية واكتب /model، أو اختر نموذجًا في الإعدادات.",
   "completions": "Completions",
   "responses": "Responses",
-  "aiSetupWelcomeTitle": "مرحبًا بك في OpenPencil",
+  "aiSetupWelcomeTitle": "مرحبًا بك في {name}",
   "aiSetupWelcomeDescription": "أنشئ التصاميم وحرّرها على لوحة رسم مفتوحة. استورد ملفات Figma واجعلها ملكك.",
   "aiSetupWelcomeAITitle": "صمّم بالذكاء الاصطناعي",
   "aiSetupWelcomeAIDescription": "اربط الذكاء الاصطناعي الذي تستخدمه بالفعل لتحرير لوحة الرسم ومراجعة التصاميم. يمكنك تغييره لاحقًا في الإعدادات.",

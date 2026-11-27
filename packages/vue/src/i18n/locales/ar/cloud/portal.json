@@ -5,7 +5,7 @@
   "unavailableTitle": "هذا الخادم لا يستجيب",
   "unavailableDescription": "تحقق من العنوان، أو أعد المحاولة بعد قليل.",
   "tryAgain": "إعادة المحاولة",
-  "welcomeTitle": "صمّموا معًا في OpenPencil",
+  "welcomeTitle": "صمّموا معًا في {name}",
   "welcomeDescription": "احتفظ بملفاتك على هذا الخادم، وشاركها، وعدّلها مع الآخرين مباشرة.",
   "useWithoutAccount": "الاستخدام دون حساب",
   "withoutAccountNote": "دون حساب، تبقى الملفات على هذا الجهاز.",

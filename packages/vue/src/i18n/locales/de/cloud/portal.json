@@ -5,7 +5,7 @@
   "unavailableTitle": "Dieser Server antwortet nicht",
   "unavailableDescription": "Prüfe die Adresse oder versuche es gleich noch einmal.",
   "tryAgain": "Erneut versuchen",
-  "welcomeTitle": "Gemeinsam gestalten in OpenPencil",
+  "welcomeTitle": "Gemeinsam gestalten in {name}",
   "welcomeDescription": "Speichere deine Dateien auf diesem Server, teile sie und bearbeite sie live mit anderen.",
   "useWithoutAccount": "Ohne Konto nutzen",
   "withoutAccountNote": "Ohne Konto bleiben Dateien auf diesem Gerät.",

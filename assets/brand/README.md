@@ -1,4 +1,9 @@
-# OpenPencil brand sources
+# Veyra brand sources
+
+This fork ships as **Veyra**, built on OpenPencil (MIT). The masters below are Veyra's mark: a geometric V (`body`, with its `point`) and a vector-node handle (`handle`, `handle-surface`); the generator derives every other asset from them as it did from OpenPencil's. OpenPencil's own artwork is in the upstream repository.
+
+The notes below describe the upstream generator, which is unchanged.
+
 
 - `mark.svg` is the teal pencil-P master: a long pointed stem, contrasting teal blocks, a faint clipped pixel grid, and white editing handles with blue borders (`#005CFF`). The square sits at the top-left; the circle sits on the outer curve.
 - `mark-micro.svg` renders at 16px and preserves the main P's geometry and proportions. Its square and circular handles are enlarged for small sizes, with the circle slightly larger than the square. It has no grid.

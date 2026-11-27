@@ -5,7 +5,7 @@
   "unavailableTitle": "Este servidor não está respondendo",
   "unavailableDescription": "Verifique o endereço ou tente novamente em instantes.",
   "tryAgain": "Tentar novamente",
-  "welcomeTitle": "Crie designs em equipe no OpenPencil",
+  "welcomeTitle": "Crie designs em equipe no {name}",
   "welcomeDescription": "Guarde seus arquivos neste servidor, compartilhe-os e edite com outras pessoas ao vivo.",
   "useWithoutAccount": "Usar sem conta",
   "withoutAccountNote": "Sem uma conta, os arquivos ficam neste dispositivo.",

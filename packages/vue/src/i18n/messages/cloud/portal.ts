@@ -9,7 +9,7 @@ export const cloudPortalMessageDefaults = {
   unavailableDescription: 'Check the address, or try again in a moment.',
   tryAgain: 'Try again',
 
-  welcomeTitle: 'Design together in OpenPencil',
+  welcomeTitle: params('Design together in {name}'),
   welcomeDescription: 'Keep your files on this server, share them, and edit them with others live.',
   useWithoutAccount: 'Use without an account',
   withoutAccountNote: 'Without an account, files stay on this device.',

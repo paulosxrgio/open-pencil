@@ -8,7 +8,8 @@ export function chunkFileNames({ moduleIds }: { moduleIds: string[] }) {
   return shikiData ? 'assets/shiki/[name]-[hash].js' : 'assets/[name]-[hash].js'
 }
 
-export function openPencilPwaPlugin() {
+/** `productName` is what the installed app is called, OpenPencil unless a build names its own. */
+export function openPencilPwaPlugin(productName = 'OpenPencil') {
   return VitePWA({
     // A new version waits until the person reloads (`src/app/shell/updater/web.ts`): the page
     // keeps its own version's files meanwhile, which a deploy may have removed from the server.
@@ -30,8 +31,8 @@ export function openPencilPwaPlugin() {
       globIgnores: ['assets/shiki/**']
     },
     manifest: {
-      name: 'OpenPencil',
-      short_name: 'OpenPencil',
+      name: productName,
+      short_name: productName,
       description: 'Open-source design editor',
       display: 'standalone',
       orientation: 'any',

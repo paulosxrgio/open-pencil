@@ -13,6 +13,7 @@ import { computed } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
+import { cloudProductLabel } from '@/app/brand/product'
 import AppSkeleton from '@/components/ui/feedback/AppSkeleton.vue'
 import AppDropdownMenuRoot from '@/components/ui/menu/AppDropdownMenuRoot.vue'
 import { menu } from '@/components/ui/menu/menu'
@@ -99,7 +100,9 @@ const isActive = (location: HomeLocation) =>
         <DropdownMenuSeparator v-if="cloud" :class="menuUI.separator()" />
         <DropdownMenuGroup v-if="cloud">
           <DropdownMenuLabel :class="menuUI.label()">
-            {{ account ? t.homeCloudOnHost({ host: account.host }) : t.productName }}
+            {{
+              account ? t.homeCloudOnHost({ host: account.host }) : cloudProductLabel(t.productName)
+            }}
           </DropdownMenuLabel>
           <template v-if="account">
             <DropdownMenuItem

@@ -13,6 +13,11 @@ indexing = "deny"
 local_editor = false
 ${EDITOR_MINIMUM}
 
+# The server's own name and logo on its pages; the footer keeps "Powered by OpenPencil".
+[deployment.branding]
+name = "${PRODUCT_NAME}"
+logo_url = "${PUBLIC_URL}/brand/mark.svg"
+
 [database]
 
 [authentication.enrollment]

@@ -1,7 +1,7 @@
-# OpenPencil × Logo Architect: guia de integração
+# Veyra × Logo Architect: guia de integração
 
 Para o agente que desenvolve o **Logo Architect**. Este documento explica como trabalhar
-diretamente no OpenPencil privado do estúdio pelo MCP `openpencil-cloud`: criar projetos de
+diretamente no Veyra (OpenPencil privado do estúdio) pelo MCP `veyra`: criar projetos de
 identidade visual, importar os SVGs do Logo Engine, organizar conceitos em pranchas, manipular
 vetores, revisar renderizações, salvar, exportar e entregar links.
 
@@ -11,12 +11,12 @@ logs.
 
 ## 1. Conectar
 
-O servidor aparece no Claude Code como `openpencil-cloud`, com ferramentas
-`mcp__openpencil-cloud__<nome>`. Confira a conexão:
+O servidor aparece no Claude Code como `veyra`, com ferramentas
+`mcp__veyra__<nome>`. Confira a conexão:
 
 ```json
 cloud_whoami {}
-→ { "server": "https://openpencil-cloud.….workers.dev", "editor": "https://openpencil-studio.vercel.app",
+→ { "server": "https://veyra.….workers.dev", "editor": "https://veyra-axion.vercel.app",
     "user": { "email": "…", "scopes": ["documents:read", "documents:write"] } }
 ```
 
@@ -42,7 +42,7 @@ exportação e a revisão humana dependem desses nomes.
 cloud_list_workspaces {}
 cloud_create_workspace { "name": "Padaria Sol" }                  // só se não existir
 cloud_create_document  { "workspace_id": "<ws>", "name": "Padaria Sol — Identidade 2026" }
-→ { "document_id": "<doc>", "link": "https://openpencil-studio.vercel.app/documents/<doc>",
+→ { "document_id": "<doc>", "link": "https://veyra-axion.vercel.app/documents/<doc>",
     "pages": [{ "id": "<page1>", "name": "Page 1" }], … }
 create_page { "document_id": "<doc>", "name": "Conceitos" }
 ```
@@ -154,7 +154,7 @@ export_image { "document_id": "<doc>", "ids": ["…"], "scale": 2, "path": "pada
 cloud_save_document { "document_id": "<doc>", "version_name": "R1 conceitos" }
 → { "document_id": "<doc>", "revision_id": "…", "uploaded": true,
     "published_to_open_tabs": true, "version_id": "…",
-    "link": "https://openpencil-studio.vercel.app/documents/<doc>" }
+    "link": "https://veyra-axion.vercel.app/documents/<doc>" }
 ```
 
 - **Até salvar, nada chega ao servidor.** Salve ao fim de cada etapa e sempre antes de entregar
@@ -200,7 +200,7 @@ O link de cada documento está em `cloud_create_document`, `cloud_open_document`
 `cloud_save_document`, `cloud_list_documents` e `cloud_document_link`:
 
 ```
-https://openpencil-studio.vercel.app/documents/<document_id>
+https://veyra-axion.vercel.app/documents/<document_id>
 ```
 
 - Entregue o link **depois** de `cloud_save_document`.

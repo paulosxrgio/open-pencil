@@ -1,11 +1,11 @@
-# Servidor MCP `openpencil-cloud` para o Claude Code
+# Servidor MCP `veyra` para o Claude Code
 
 Servidor MCP local (stdio) que trabalha nos documentos do OpenPencil Cloud **sem nenhum editor
 aberto**. Código em `packages/cloud-mcp/`.
 
 ## Como funciona, e diferenças para o MCP oficial
 
-| | MCP oficial `@open-pencil/mcp` | Ponte `openpencil-cloud` |
+| | MCP oficial `@open-pencil/mcp` | Ponte `veyra` (`packages/cloud-mcp`) |
 | --- | --- | --- |
 | Transporte | stdio, ou Streamable HTTP local | stdio |
 | Onde edita | o app aberto (desktop ou aba) por socket/HTTP local | documentos do Cloud, numa cópia headless |
@@ -59,9 +59,9 @@ Registre o servidor com escopo **user**. Isso adiciona só esta entrada e não a
 outros servidores MCP:
 
 ```bash
-claude mcp add --scope user openpencil-cloud \
-  --env OPENPENCIL_CLOUD_URL=https://openpencil-cloud.<SUBDOMINIO>.workers.dev \
-  --env OPENPENCIL_CLOUD_PUBLIC_URL=https://openpencil-studio.vercel.app \
+claude mcp add --scope user veyra \
+  --env OPENPENCIL_CLOUD_URL=https://veyra.<SUBDOMINIO>.workers.dev \
+  --env OPENPENCIL_CLOUD_PUBLIC_URL=https://veyra-axion.vercel.app \
   --env OPENPENCIL_CLOUD_TOKEN_FILE=$HOME/.config/openpencil/cloud-token \
   --env OPENPENCIL_CLOUD_MCP_EXPORT_DIR=$HOME/OpenPencil/exports \
   --env OPENPENCIL_CLOUD_MCP_LOG=$HOME/.config/openpencil/mcp.log \
@@ -79,7 +79,7 @@ Para o Claude Code não pedir confirmação a cada ferramenta desse servidor, ad
 `~/.claude/settings.json` (mesclando com o que já existe):
 
 ```json
-{ "permissions": { "allow": ["mcp__openpencil-cloud__*"] } }
+{ "permissions": { "allow": ["mcp__veyra__*"] } }
 ```
 
 ### Skill oficial
@@ -96,7 +96,7 @@ dela sobre abrir arquivos `.fig` locais valem para o MCP oficial; com a ponte, u
 
 1. Adicione o repositório `paulosxrgio/open-pencil` ao ambiente.
 2. Coloque no script de setup do ambiente: `cd open-pencil && bun install && bun run build:packages`.
-3. Libere na rede do ambiente os hosts `openpencil-cloud.<SUBDOMINIO>.workers.dev` e
+3. Libere na rede do ambiente os hosts `veyra.<SUBDOMINIO>.workers.dev` e
    `<ACCOUNT_ID>.r2.cloudflarestorage.com`.
 4. Cadastre o token como credencial de rede desse host do Worker, no cabeçalho `Authorization:
    Bearer`. O proxy da sessão injeta o token, que nunca fica em arquivo.
@@ -120,7 +120,7 @@ dela sobre abrir arquivos `.fig` locais valem para o MCP oficial; com a ponte, u
 | Sintoma | O que fazer |
 | --- | --- |
 | `The access token was refused` | Token expirado ou revogado: crie outro e regrave `~/.config/openpencil/cloud-token`. |
-| Ferramentas `openpencil-cloud` sumiram | `claude mcp list`; depois de atualizar o fork, rode `bun install && bun run build:packages`. |
+| Ferramentas `veyra` sumiram | `claude mcp list`; depois de atualizar o fork, rode `bun install && bun run build:packages`. |
 | `Cannot find module '@open-pencil/…'` | Falta `bun run build:packages` no checkout. |
 | Conflito ao salvar | Esperado quando alguém mudou o documento: `cloud_open_document` com `reload: true`, reaplicar, salvar. |
 | Servidor fora do ar | Abra o endereço da Vercel; veja *Actions → Check self-hosted Cloud* e os logs do Worker. |
@@ -128,12 +128,12 @@ dela sobre abrir arquivos `.fig` locais valem para o MCP oficial; com a ponte, u
 ## Exemplos de uso
 
 ```text
-Use o servidor openpencil-cloud: crie no workspace "Clientes" um documento "Padaria Sol — logo",
+Use o servidor veyra: crie no workspace "Clientes" um documento "Padaria Sol — logo",
 desenhe três conceitos em pranchas claras e escuras, me mostre uma renderização e salve.
 ```
 
 ```text
-Abra o documento <id> no openpencil-cloud, troque o azul da marca por #1E40AF em todas as
+Abra o documento <id> no veyra, troque o azul da marca por #1E40AF em todas as
 pranchas, exporte o SVG final da prancha "Conceito B — Claro" para logos/padaria-sol.svg e me dê
 o link.
 ```
@@ -161,8 +161,8 @@ Executado contra um Cloud real (Node + PostgreSQL 16 + S3), atrás de um proxy q
 Para repetir contra a produção (cria só o workspace "Logo Architect" e os documentos dele):
 
 ```bash
-OPENPENCIL_CLOUD_URL=https://openpencil-cloud.<SUBDOMINIO>.workers.dev \
-OPENPENCIL_CLOUD_PUBLIC_URL=https://openpencil-studio.vercel.app \
+OPENPENCIL_CLOUD_URL=https://veyra.<SUBDOMINIO>.workers.dev \
+OPENPENCIL_CLOUD_PUBLIC_URL=https://veyra-axion.vercel.app \
 OPENPENCIL_CLOUD_TOKEN_FILE=$HOME/.config/openpencil/cloud-token \
 SCENARIO_OUT=$HOME/OpenPencil/scenario \
 bun packages/cloud-mcp/scripts/scenario.ts run

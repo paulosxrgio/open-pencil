@@ -5,7 +5,7 @@
   "unavailableTitle": "このサーバーが応答していません",
   "unavailableDescription": "アドレスを確認するか、しばらくしてからもう一度お試しください。",
   "tryAgain": "もう一度試す",
-  "welcomeTitle": "OpenPencil で一緒にデザイン",
+  "welcomeTitle": "{name} で一緒にデザイン",
   "welcomeDescription": "ファイルをこのサーバーに保存し、共有して、ほかの人とリアルタイムで編集できます。",
   "useWithoutAccount": "アカウントなしで使う",
   "withoutAccountNote": "アカウントがない場合、ファイルはこのデバイスに保存されます。",

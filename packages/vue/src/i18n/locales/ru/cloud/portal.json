@@ -5,7 +5,7 @@
   "unavailableTitle": "Сервер не отвечает",
   "unavailableDescription": "Проверьте адрес или попробуйте чуть позже.",
   "tryAgain": "Попробовать снова",
-  "welcomeTitle": "Проектируйте вместе в OpenPencil",
+  "welcomeTitle": "Проектируйте вместе в {name}",
   "welcomeDescription": "Храните файлы на этом сервере, делитесь ими и редактируйте вместе с другими в реальном времени.",
   "useWithoutAccount": "Пользоваться без аккаунта",
   "withoutAccountNote": "Без аккаунта файлы остаются на этом устройстве.",

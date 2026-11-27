@@ -5,7 +5,7 @@
   "unavailableTitle": "Ten serwer nie odpowiada",
   "unavailableDescription": "Sprawdź adres lub spróbuj ponownie za chwilę.",
   "tryAgain": "Spróbuj ponownie",
-  "welcomeTitle": "Projektuj razem w OpenPencil",
+  "welcomeTitle": "Projektuj razem w {name}",
   "welcomeDescription": "Przechowuj pliki na tym serwerze, udostępniaj je i edytuj razem z innymi na żywo.",
   "useWithoutAccount": "Używaj bez konta",
   "withoutAccountNote": "Bez konta pliki zostają na tym urządzeniu.",

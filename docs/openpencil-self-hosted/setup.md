@@ -7,15 +7,13 @@ variables → Actions → Secrets**, configurações não secretas em **Variable
 Página de segredos e variáveis do fork:
 https://github.com/paulosxrgio/open-pencil/settings/secrets/actions
 
-## 0. Decisões
+## 0. Decisões tomadas
 
-- **Cloudflare Workers Paid (US$ 5/mês)**: recomendado. O plano gratuito limita 10 ms de CPU por
-  requisição, e o login e a colaboração passam disso.
-  https://dash.cloudflare.com/?to=/:account/workers/plans
-- **Vercel Hobby** proíbe uso comercial. Para uso pela empresa: Vercel Pro, ou um domínio na
-  Cloudflare apontado direto ao Worker.
-- **Login**: com um domínio na Cloudflare, e-mail+senha com envio de e-mail pela própria
-  Cloudflare (grátis). Sem domínio, login pelo GitHub (grátis, passo 5).
+- Cloudflare **Workers Paid** (US$ 5/mês): autorizado. O gratuito limita 10 ms de CPU por requisição.
+- Vercel: plano atual mantido; nenhum upgrade sem nova autorização.
+- Neon Free e Cloudflare R2 (gratuito até 10 GB).
+- Login **somente pelo GitHub** (OAuth de um GitHub App), sem cadastro público.
+- Nome do sistema: **Veyra**, em `https://veyra-axion.vercel.app`.
 
 ## 1. Cloudflare R2 (armazenamento)
 
@@ -57,13 +55,13 @@ https://dash.cloudflare.com/?to=/:account/workers/hyperdrive → *Create configu
 
 O ID da configuração → variável `SELF_HYPERDRIVE_ID`.
 
-## 5. Login pelo GitHub (se não houver domínio na Cloudflare)
+## 5. Login pelo GitHub
 
 https://github.com/settings/apps/new
 
-- **GitHub App name**: `OpenPencil Studio (privado)`
-- **Homepage URL**: `https://openpencil-studio.vercel.app`
-- **Callback URL**: `https://openpencil-studio.vercel.app/api/auth/callback/github`
+- **GitHub App name**: `Veyra Axion` (nome único no GitHub; se estiver em uso, acrescente algo como `Veyra Axion Studio`)
+- **Homepage URL**: `https://veyra-axion.vercel.app`
+- **Callback URL**: `https://veyra-axion.vercel.app/api/auth/callback/github`
 - **Webhook**: desmarque *Active*
 - **Account permissions → Email addresses**: *Read-only*
 - **Where can this GitHub App be installed?**: *Only on this account*
@@ -72,12 +70,6 @@ Depois de criar:
 
 - *Client ID* → variável `SELF_GITHUB_OAUTH_CLIENT_ID`;
 - *Generate a new client secret* → segredo `OAUTH_GITHUB_CLIENT_SECRET`.
-
-Com domínio na Cloudflare, use e-mail no lugar do GitHub:
-
-1. Ative o *Email Routing* do domínio.
-2. Verifique o seu e-mail como destino.
-3. Defina a variável `SELF_EMAIL_FROM`, por exemplo `OpenPencil <design@seudominio.com>`.
 
 ## 6. Segredo de sessão
 
@@ -88,14 +80,15 @@ Segredo `BETTER_AUTH_SECRET`: 64 caracteres hexadecimais aleatórios. Gere num t
 
 | Variável | Valor |
 | --- | --- |
-| `SELF_PUBLIC_URL` | `https://openpencil-studio.vercel.app` |
+| `SELF_PUBLIC_URL` | `https://veyra-axion.vercel.app` |
 | `SELF_HYPERDRIVE_ID` | ID do passo 4 |
 | `SELF_ENROLLMENT_MODE` | `approval` (troque para `closed` no passo 11) |
-| `SELF_GITHUB_OAUTH_CLIENT_ID` ou `SELF_EMAIL_FROM` | passo 5 |
+| `SELF_GITHUB_OAUTH_CLIENT_ID` | passo 5 |
 | `SELF_R2_BUCKET` | opcional; padrão `openpencil` |
 | `SELF_BACKUP_BUCKET` | opcional; padrão `openpencil-backups` |
 | `SELF_BACKUP_RETENTION_DAYS` | opcional; padrão `30` |
-| `SELF_WORKER_NAME` | opcional; padrão `openpencil-cloud` |
+| `SELF_WORKER_NAME` | `veyra` |
+| `SELF_PRODUCT_NAME` | `Veyra` |
 
 ## 8. Ativar o GitHub Actions do fork
 
@@ -118,11 +111,11 @@ mesma página se não quiser gastar minutos.
 6. testa o endereço público.
 
 Em seguida, a Vercel passa a encaminhar para o Worker. O agente faz isso com um `vercel.json` de
-um único *rewrite* (`/(.*)` → `https://openpencil-cloud.<subdomínio>.workers.dev/$1`).
+um único *rewrite* (`/(.*)` → `https://veyra.<subdomínio>.workers.dev/$1`).
 
 ## 10. Conta administrativa
 
-1. Abra `https://openpencil-studio.vercel.app` e clique em *Sign in* (GitHub ou e-mail). A conta
+1. Abra `https://veyra-axion.vercel.app` e clique em *Sign in* → GitHub. A conta
    fica aguardando aprovação.
 2. *Actions → Administer self-hosted Cloud*: rode com `approve` e o seu e-mail.
 3. Entre de novo, ative a verificação em duas etapas em *Conta → Segurança* (TOTP ou passkey) e

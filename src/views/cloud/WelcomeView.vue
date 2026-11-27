@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useMessages } from '@open-pencil/vue/i18n'
 
 import { usePortal } from '@/app/cloud-portal/context'
+import { useSiteIdentity } from '@/app/cloud-portal/identity'
 import { openLocalEditor } from '@/app/cloud-portal/site'
 import PortalPublicLayout from '@/components/cloud-portal/layout/PortalPublicLayout.vue'
 import { portalPublic } from '@/components/cloud-portal/ui'
@@ -16,13 +17,14 @@ import AppButton from '@/components/ui/button/AppButton.vue'
 const portal = usePortal()
 const router = useRouter()
 const messages = useMessages('cloud/portal')
+const identity = useSiteIdentity()
 const ui = portalPublic()
 </script>
 
 <template>
   <PortalPublicLayout
     :host="portal.host"
-    :heading="messages.welcomeTitle"
+    :heading="messages.welcomeTitle({ name: identity.name })"
     :description="messages.welcomeDescription"
   >
     <div :class="ui.actions()">

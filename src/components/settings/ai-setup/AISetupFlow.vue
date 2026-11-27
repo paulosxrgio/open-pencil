@@ -9,6 +9,7 @@ import type { AISetupEntry } from '@/app/ai/models/settings/onboarding/dialog'
 import type { OnboardingAccess } from '@/app/ai/models/settings/onboarding/plan'
 import { AI_SETUP_STEPS, useAIOnboarding } from '@/app/ai/models/settings/onboarding/use'
 import { OPENPENCIL_AI_PROVIDER } from '@/app/ai/providers/openpencil/provider'
+import { PRODUCT_NAME } from '@/app/brand/product'
 import { canRunHostProcesses } from '@/app/tauri/capabilities'
 import { isTauri } from '@/app/tauri/env'
 import SettingsSaveFeedback from '@/components/settings/layout/SettingsSaveFeedback.vue'
@@ -83,7 +84,7 @@ const goals = computed(() => [
 const header = computed(() => {
   if (phase.value === 'welcome') {
     return {
-      heading: ai.value.aiSetupWelcomeTitle,
+      heading: ai.value.aiSetupWelcomeTitle({ name: PRODUCT_NAME }),
       description: ai.value.aiSetupWelcomeDescription
     }
   }

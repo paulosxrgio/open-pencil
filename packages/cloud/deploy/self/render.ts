@@ -36,6 +36,7 @@ const providers = [
 
 const values: Record<string, string> = {
   WORKER_NAME: workerName,
+  PRODUCT_NAME: process.env.PRODUCT_NAME?.trim() || 'OpenPencil',
   WORKER_HOST: workerHost,
   HYPERDRIVE_ID: need('HYPERDRIVE_ID'),
   CLOUDFLARE_ACCOUNT_ID: need('CLOUDFLARE_ACCOUNT_ID'),

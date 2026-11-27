@@ -11,6 +11,7 @@ import { computed } from 'vue'
 
 import { useMessages } from '@open-pencil/vue/i18n'
 
+import { cloudProductLabel } from '@/app/brand/product'
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 import IconButton from '@/components/ui/button/IconButton.vue'
 import AppSkeleton from '@/components/ui/feedback/AppSkeleton.vue'
@@ -92,7 +93,7 @@ const workspaceLocations = computed(() =>
 
     <div v-if="cloud" :class="ui.group()">
       <div :class="ui.header()">
-        <span :class="ui.title()">{{ t.productName }}</span>
+        <span :class="ui.title()">{{ cloudProductLabel(t.productName) }}</span>
         <div v-if="account" :class="ui.actions()">
           <IconButton :label="t.homeNewWorkspace" @click="emit('newWorkspace')">
             <icon-lucide-plus class="size-3.5" />

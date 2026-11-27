@@ -255,7 +255,7 @@
   "chatPiModel": "Pi に使用するモデルがありません。ターミナルで pi を実行して /model と入力するか、設定で選択してください。",
   "completions": "入力補完",
   "responses": "応答",
-  "aiSetupWelcomeTitle": "OpenPencil へようこそ",
+  "aiSetupWelcomeTitle": "{name} へようこそ",
   "aiSetupWelcomeDescription": "オープンなキャンバスでデザインを作成・編集できます。Figma ファイルを読み込んで自由に使えます。",
   "aiSetupWelcomeAITitle": "AI でデザインする",
   "aiSetupWelcomeAIDescription": "普段使っている AI を接続して、キャンバスの編集やデザインのレビューに使えます。あとから設定で変更できます。",

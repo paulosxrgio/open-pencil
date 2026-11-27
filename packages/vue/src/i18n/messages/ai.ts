@@ -284,7 +284,7 @@ export const aiMessageDefaults = {
     'Pi has no model to use. Run pi in a terminal and type /model, or choose one in Settings.',
   completions: 'Completions',
   responses: 'Responses',
-  aiSetupWelcomeTitle: 'Welcome to OpenPencil',
+  aiSetupWelcomeTitle: params('Welcome to {name}'),
   aiSetupWelcomeDescription:
     'Create and edit designs on an open canvas. Import Figma files and make them your own.',
   aiSetupWelcomeAITitle: 'Design with AI',

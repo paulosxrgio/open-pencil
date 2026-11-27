@@ -8,6 +8,8 @@ interface ImportMetaEnv {
 }
 
 declare const __OPENPENCIL_APP_VERSION__: string
+/** `VITE_OPENPENCIL_PRODUCT_NAME`: what titles and the installed app call the product; OpenPencil by default. */
+declare const __OPENPENCIL_PRODUCT_NAME__: string
 /** Whether the build includes OpenPencil Cloud; `VITE_OPENPENCIL_CLOUD=off` leaves it out. */
 declare const __OPENPENCIL_CLOUD__: boolean
 /** Whether this is the editor a Cloud server serves on its own address (`bun run build:cloud`). */

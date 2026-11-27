@@ -43,6 +43,9 @@ export default defineConfig(async ({ command, mode }) => {
   const env = loadEnv(mode, __dirname, 'VITE_')
   // `VITE_OPENPENCIL_CLOUD=off` builds the editor without OpenPencil Cloud.
   const cloud = env.VITE_OPENPENCIL_CLOUD !== 'off'
+  // `VITE_OPENPENCIL_PRODUCT_NAME` names the product in titles and the installed app, as a fork
+  // that ships under its own name does; OpenPencil otherwise.
+  const productName = env.VITE_OPENPENCIL_PRODUCT_NAME?.trim() || 'OpenPencil'
   // Agents automate the editor's own development server; a Cloud site, built or served, has none.
   const automation = !metrics && !cloudSite
   await ensureBrandAssets(['web'])
@@ -53,6 +56,7 @@ export default defineConfig(async ({ command, mode }) => {
     },
     define: {
       __OPENPENCIL_APP_VERSION__: JSON.stringify(packageJson.version),
+      __OPENPENCIL_PRODUCT_NAME__: JSON.stringify(productName),
       __OPENPENCIL_CLOUD__: JSON.stringify(cloud),
       __OPENPENCIL_CLOUD_SITE__: JSON.stringify(cloudSite),
       ...donationDefine(__dirname),
@@ -71,6 +75,12 @@ export default defineConfig(async ({ command, mode }) => {
     // behind the campaigns, would make the optimizer reload the page mid-test or mid-story.
     optimizeDeps: { include: ['ai/test', 'semver'] },
     plugins: [
+      // The pages' titles before the app sets its own, in the product's name.
+      {
+        name: 'openpencil:product-title',
+        transformIndexHtml: (html: string) =>
+          html.replace('<title>OpenPencil', `<title>${productName}`)
+      },
       rawMarkdownPlugin(),
       inlineScriptPlugin(),
       bootSplashPlugin({
@@ -85,7 +95,9 @@ export default defineConfig(async ({ command, mode }) => {
       Components({ resolvers: [IconsResolver({ prefix: 'icon', customCollections: ['ai'] })] }),
       automation ? openPencilAutomationPlugin(command, host) : undefined,
       vue(),
-      metrics ? metricsBrandPlugin((outDir) => resolve(outDir, '..')) : openPencilPwaPlugin(),
+      metrics
+        ? metricsBrandPlugin((outDir) => resolve(outDir, '..'))
+        : openPencilPwaPlugin(productName),
       cloudSite ? cloudSitePlugin() : undefined,
       thirdPartyNoticesPlugin(__dirname, resolve(__dirname, outDir))
     ],

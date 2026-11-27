@@ -1,6 +1,6 @@
-# OpenPencil privado: Vercel + Cloudflare + Neon + MCP
+# Veyra: OpenPencil privado em Vercel + Cloudflare + Neon + MCP
 
-Instalação privada do OpenPencil (fork `paulosxrgio/open-pencil`, versão 0.17.0) para trabalho
+**Veyra** é a instalação privada do OpenPencil (fork `paulosxrgio/open-pencil`, versão 0.17.0) para trabalho
 profissional de design vetorial e identidade visual, com acesso pelo navegador e agentes do Claude
 Code trabalhando nos mesmos documentos por MCP, inclusive com o navegador fechado.
 
@@ -8,16 +8,23 @@ Code trabalhando nos mesmos documentos por MCP, inclusive com o navegador fechad
 | --- | --- |
 | [setup.md](setup.md) | Ativar a instalação pela primeira vez (contas, chaves, primeira implantação, administrador) |
 | [operations.md](operations.md) | Backup, restauração, atualização, rollback, monitoramento |
-| [mcp.md](mcp.md) | Conectar o Claude Code ao servidor MCP `openpencil-cloud` |
+| [mcp.md](mcp.md) | Conectar o Claude Code ao servidor MCP `veyra` |
 | [../../OPENPENCIL_INTEGRATION.md](../../OPENPENCIL_INTEGRATION.md) | Guia para o agente Logo Architect |
+
+## Nome, marca e atribuição
+
+- O nome vem da variável de build `VITE_OPENPENCIL_PRODUCT_NAME` (padrão "OpenPencil"; `SELF_PRODUCT_NAME=Veyra` no deploy). Ela vale para o título das abas, o app instalável (PWA), o logo, a barra lateral, a boas-vindas e o console. As páginas do servidor usam `[deployment.branding]`.
+- O logo Veyra fica em `assets/brand/mark.svg` e `mark-micro.svg`; o gerador oficial (`bun run generate:icons`) deriva os favicons e os ícones.
+- Textos secundários que descrevem componentes técnicos ("servidor MCP do OpenPencil", "OpenPencil Cloud" em mensagens de erro) continuam com o nome do projeto de origem, que é o que eles são.
+- Atribuição preservada: `LICENSE` (MIT), `LICENSES/`, `REUSE.toml` e os avisos de terceiros (`THIRD-PARTY-NOTICES.md` no site gerado) não mudam, e o rodapé das páginas públicas mantém "Powered by OpenPencil".
 
 ## Arquitetura
 
 ```
-Navegador ──HTTPS──► Vercel  openpencil-studio.vercel.app   (endereço público; encaminha tudo)
+Navegador ──HTTPS──► Vercel  veyra-axion.vercel.app   (endereço público; encaminha tudo)
                         │ rewrite de toda rota
                         ▼
-                 Cloudflare Worker  openpencil-cloud.<conta>.workers.dev
+                 Cloudflare Worker  veyra.<conta>.workers.dev
                  ├─ editor + portal (assets estáticos do build oficial)
                  ├─ API, autenticação (Better Auth), páginas de administração
                  ├─ Durable Object por documento: sala de colaboração (relay WebSocket)
@@ -56,7 +63,7 @@ Claude Code ──stdio──► openpencil-cloud-mcp (roda na máquina/sessão 
 | Workflows | `.github/workflows/self-cloud-deploy.yml`, `self-cloud-backup.yml`, `self-cloud-health.yml` |
 | Ponte MCP | `packages/cloud-mcp/` |
 | Segredos | GitHub → Settings → Secrets and variables → Actions (nunca no repositório) |
-| Proxy da Vercel | projeto `openpencil-studio` (time `cerebrows-projects`), `vercel.json` com um rewrite |
+| Proxy da Vercel | projeto `veyra` (time `cerebrows-projects`), `vercel.json` com um rewrite |
 
 ## Segurança, em resumo
 

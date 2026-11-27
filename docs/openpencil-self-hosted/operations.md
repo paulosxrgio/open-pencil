@@ -75,7 +75,7 @@ editor (*File → Show version history → Restore*). Cada gravação do agente 
 
 ## Rollback
 
-- **Só código**: em *Workers & Pages → openpencil-cloud → Deployments*, escolha a versão anterior e
+- **Só código**: em *Workers & Pages → veyra → Deployments*, escolha a versão anterior e
   clique em *Rollback*. Isso é seguro porque as migrações nunca removem colunas que a versão
   anterior usa.
 - **Código e dados**: faça a restauração acima com o dump anterior à atualização e implante o
@@ -85,7 +85,7 @@ editor (*File → Show version history → Restore*). Cada gravação do agente 
 
 - **Check self-hosted Cloud** (`self-cloud-health.yml`) roda a cada hora. Ele chama `/health`,
   `/ready`, a descoberta e as páginas pelo endereço da Vercel; uma falha gera e-mail do GitHub.
-- Logs do Worker: *Workers & Pages → openpencil-cloud → Logs* (observability ligada). Cada
+- Logs do Worker: *Workers & Pages → veyra → Logs* (observability ligada). Cada
   requisição tem `X-Request-Id`.
 - Uso e cotas: painéis do Neon (armazenamento, horas de computação) e do R2.
 - Ponte MCP: cada chamada gera uma linha JSON no stderr (logs do Claude Code) e, opcionalmente, em

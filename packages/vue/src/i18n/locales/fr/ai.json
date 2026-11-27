@@ -255,7 +255,7 @@
   "chatPiModel": "Pi n’a aucun modèle. Lancez pi dans un terminal et tapez /model, ou choisissez-en un dans les réglages.",
   "completions": "Completions",
   "responses": "Responses",
-  "aiSetupWelcomeTitle": "Bienvenue dans OpenPencil",
+  "aiSetupWelcomeTitle": "Bienvenue dans {name}",
   "aiSetupWelcomeDescription": "Créez et modifiez des designs sur un canevas ouvert. Importez des fichiers Figma et appropriez-vous-les.",
   "aiSetupWelcomeAITitle": "Concevez avec l’IA",
   "aiSetupWelcomeAIDescription": "Connectez l’IA que vous utilisez déjà pour modifier le canevas et relire vos designs. Vous pourrez la changer plus tard dans les réglages.",

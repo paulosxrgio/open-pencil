@@ -255,7 +255,7 @@
   "chatPiModel": "Pi 没有可用的模型。请在终端中运行 pi 并输入 /model，或在设置中选择一个。",
   "completions": "Completions",
   "responses": "Responses",
-  "aiSetupWelcomeTitle": "欢迎使用 OpenPencil",
+  "aiSetupWelcomeTitle": "欢迎使用 {name}",
   "aiSetupWelcomeDescription": "在开放的画布上创建和编辑设计。导入 Figma 文件，随心使用。",
   "aiSetupWelcomeAITitle": "用 AI 设计",
   "aiSetupWelcomeAIDescription": "连接你已在使用的 AI，用来编辑画布和审查设计。之后可以在设置中更改。",

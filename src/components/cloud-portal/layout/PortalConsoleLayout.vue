@@ -7,6 +7,7 @@ import { useTemplateRef, watch } from 'vue'
 import { portalLayoutTheme } from '@open-pencil/theme'
 import { useMessages } from '@open-pencil/vue/i18n'
 
+import { cloudProductLabel } from '@/app/brand/product'
 import BrandMark from '@/components/brand/BrandMark.vue'
 import AccountAvatar from '@/components/presence/AccountAvatar.vue'
 import { provideSettingsSectionHeading } from '@/components/settings/layout/heading'
@@ -68,7 +69,7 @@ watch(
     <header :class="ui.bar()">
       <a href="/" :class="ui.barHome()">
         <BrandMark variant="micro" decorative />
-        <span :class="ui.barTitle()">{{ messages.productName }}</span>
+        <span :class="ui.barTitle()">{{ cloudProductLabel(messages.productName) }}</span>
       </a>
       <span :class="ui.barHost()">{{ host }}</span>
       <div :class="ui.barEnd()">
@@ -85,7 +86,7 @@ watch(
         <nav
           ref="nav"
           :class="side.root({ class: ui.nav() })"
-          :aria-label="messages.productName"
+          :aria-label="cloudProductLabel(messages.productName)"
           :data-overflow-start="overflowStart || undefined"
           :data-overflow-end="overflowEnd || undefined"
         >

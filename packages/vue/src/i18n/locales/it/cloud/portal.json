@@ -5,7 +5,7 @@
   "unavailableTitle": "Questo server non risponde",
   "unavailableDescription": "Controlla l’indirizzo o riprova tra un momento.",
   "tryAgain": "Riprova",
-  "welcomeTitle": "Progetta insieme in OpenPencil",
+  "welcomeTitle": "Progetta insieme in {name}",
   "welcomeDescription": "Conserva i file su questo server, condividili e modificali con altri in tempo reale.",
   "useWithoutAccount": "Usa senza account",
   "withoutAccountNote": "Senza account, i file restano su questo dispositivo.",

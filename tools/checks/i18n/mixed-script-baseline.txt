@@ -50,7 +50,6 @@ ja:ai.aiSetupWelcomeAITitle
 ja:ai.aiSetupWelcomeCloudReadyDescription
 ja:ai.aiSetupWelcomeCloudReadyTitle
 ja:ai.aiSetupWelcomeDescription
-ja:ai.aiSetupWelcomeTitle
 ja:ai.aiSetupPiDescription
 ja:ai.aiSetupPiCompanion
 ja:ai.aiSetupPiModel
@@ -286,7 +285,6 @@ zh-cn:ai.aiSetupWelcomeAITitle
 zh-cn:ai.aiSetupWelcomeCloudReadyDescription
 zh-cn:ai.aiSetupWelcomeCloudReadyTitle
 zh-cn:ai.aiSetupWelcomeDescription
-zh-cn:ai.aiSetupWelcomeTitle
 zh-cn:ai.aiSetupPiDescription
 zh-cn:ai.aiSetupPiCompanion
 zh-cn:ai.aiSetupPiModel
@@ -543,7 +541,6 @@ ja:cloud/editor.settingsOfficialDescription
 ja:cloud/editor.settingsSelfHostedDescription
 ja:cloud/portal.errorEmailInvalid
 ja:cloud/portal.verifiedDescription
-ja:cloud/portal.welcomeTitle
 ja:cloud/portal.accountId
 ja:cloud/portal.desktopApp
 ja:cloud/portal.methodDesktop
@@ -565,7 +562,6 @@ zh-cn:cloud/editor.settingsOfficialDescription
 zh-cn:cloud/editor.settingsSelfHostedDescription
 zh-cn:cloud/portal.errorEmailInvalid
 zh-cn:cloud/portal.verifiedDescription
-zh-cn:cloud/portal.welcomeTitle
 zh-cn:cloud/portal.accountId
 zh-cn:cloud/portal.accountIdDescription
 zh-cn:cloud/portal.desktopApp

@@ -255,7 +255,7 @@
   "chatPiModel": "Pi hat kein Modell. Starte pi im Terminal und gib /model ein oder wähle eines in den Einstellungen.",
   "completions": "Completions",
   "responses": "Responses",
-  "aiSetupWelcomeTitle": "Willkommen bei OpenPencil",
+  "aiSetupWelcomeTitle": "Willkommen bei {name}",
   "aiSetupWelcomeDescription": "Erstelle und bearbeite Designs auf einer offenen Arbeitsfläche. Importiere Figma-Dateien und mach sie zu deinen eigenen.",
   "aiSetupWelcomeAITitle": "Mit KI gestalten",
   "aiSetupWelcomeAIDescription": "Verbinde die KI, die du bereits nutzt, um die Arbeitsfläche zu bearbeiten und Designs zu prüfen. Du kannst das später in den Einstellungen ändern.",

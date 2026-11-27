@@ -255,7 +255,7 @@
   "chatPiModel": "У Pi нет модели. Запустите pi в терминале и введите /model или выберите модель в настройках.",
   "completions": "Completions",
   "responses": "Responses",
-  "aiSetupWelcomeTitle": "Добро пожаловать в OpenPencil",
+  "aiSetupWelcomeTitle": "Добро пожаловать в {name}",
   "aiSetupWelcomeDescription": "Создавайте и редактируйте дизайн на открытом холсте. Импортируйте файлы Figma и распоряжайтесь ими как своими.",
   "aiSetupWelcomeAITitle": "Дизайн с ИИ",
   "aiSetupWelcomeAIDescription": "Подключите ИИ, которым вы уже пользуетесь, чтобы редактировать холст и проверять дизайн. Это можно изменить позже в настройках.",
